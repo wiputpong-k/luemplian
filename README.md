@@ -2,74 +2,74 @@
 
 **Fix text typed in the wrong Thai/English keyboard layout on Windows.** Select the text, press `Alt+Q`, and only the wrong words change, even in sentences that mix both languages. Built with AutoHotkey v2.
 
-🔗 **เว็บและช่องลองพิมพ์ / Website and live demo:** https://wiputpong-k.github.io/luemplian/
+🔗 **Website and live demo:** https://wiputpong-k.github.io/luemplian/
 
-## ปัญหาที่แก้
+## The problem
 
-คนที่พิมพ์ไทยสลับอังกฤษมักลืมเปลี่ยนภาษา แล้วต้องลบพิมพ์ใหม่ LuemPlian แก้ให้โดยไม่ต้องลบ และไม่ไปยุ่งกับคำที่ถูกอยู่แล้ว
+If you switch between Thai and English, it is easy to forget to change the keyboard layout and have to delete and retype. LuemPlian ("forgot to switch" in Thai) fixes the text without retyping, and leaves words that are already correct alone.
 
-| ที่พิมพ์มา | หลังกด Alt+Q |
+| What was typed | After Alt+Q |
 |---|---|
 | `g=jodkirb,rNc[[ouh firmware nRF52840` | เช่นการพิมพ์แบบนี้ firmware nRF52840 |
 | `กนไืสนฟก ไฟล์` | download ไฟล์ |
 | `กด [ฟสะ ๙ ๆ]` | กด [alt + q] |
 | `อัพสนฟก` | อัพโหลด |
 
-## ติดตั้ง
+## Install
 
-ใช้ได้กับ Windows 10 และ 11
+Works on Windows 10 and 11.
 
-1. เปิด PowerShell แล้วลง AutoHotkey v2: `winget install AutoHotkey.AutoHotkey`
-2. โหลด `LuemPlian.zip` จาก [Releases](https://github.com/wiputpong-k/luemplian/releases) แตกไฟล์ แล้ววางโฟลเดอร์ไว้ที่ถาวร
-3. ดับเบิลคลิก `LuemPlian.ahk`
-4. ถ้าอยากให้เปิดเอง คลิกขวาที่ไอคอนข้างนาฬิกา แล้วเลือก "เปิดพร้อม Windows"
+1. Open PowerShell and install AutoHotkey v2: `winget install AutoHotkey.AutoHotkey`
+2. Download `LuemPlian.zip` from [Releases](https://github.com/wiputpong-k/luemplian/releases), extract it, and put the folder somewhere permanent
+3. Double-click `LuemPlian.ahk`
+4. To start it automatically, right-click the icon near the clock and choose "เปิดพร้อม Windows" (Start with Windows)
 
-วิธีใช้: คลุมข้อความ กด `Alt+Q` ถ้าผลไม่ถูกใจกด `Ctrl+Z` อ่านเพิ่มใน [คู่มือ PDF](docs/manual-th.pdf)
+To use it, select text and press `Alt+Q`. If you don't like the result, press `Ctrl+Z`. Read more in the [PDF manual (Thai)](docs/manual-th.pdf).
 
-## ทำงานอย่างไร
+## How it works
 
 ```mermaid
 flowchart TD
-    A["คลุมข้อความ + Alt+Q"] --> B["copy ข้อความ และจำ clipboard เดิม"]
-    B --> C["แยกทีละคำ"]
-    C --> D["อ่าน 2 แบบ: ตามที่พิมพ์ / แปลงแป้น"]
-    W[("พจนานุกรม<br/>ไทย อังกฤษ เทคนิค")] --> D
-    D --> E{"แบบแปลง<br/>มีความหมายกว่า?"}
-    E -->|ใช่| F["แก้คำนั้น"]
-    E -->|"ไม่ หรือไม่ชัดเจน"| G["คงเดิม"]
-    F --> H["ดูคำข้างหน้า เพื่อแก้ตัวอักษรเดี่ยว"]
+    A["Select text + Alt+Q"] --> B["Copy the text and remember the old clipboard"]
+    B --> C["Split into words"]
+    C --> D["Read each word 2 ways: as typed / layout converted"]
+    W[("Dictionaries<br/>Thai, English, technical")] --> D
+    D --> E{"Does the converted<br/>word make more sense?"}
+    E -->|Yes| F["Fix the word"]
+    E -->|"No, or unclear"| G["Keep it"]
+    F --> H["Check the preceding word to fix single letters"]
     G --> H
-    H --> I["วางทับ สลับคีย์บอร์ด และคืน clipboard"]
+    H --> I["Paste over, switch the keyboard, and restore the clipboard"]
 ```
 
-## ตั้งค่า
+## Settings
 
-- **คำเทคนิค:** เพิ่มใน `tech_words.txt` บรรทัดละ 1 คำ มีผลทันที
-- **ปุ่มลัด (`FIX_KEY`) และคำทับศัพท์ (`MIXED_WORDS`):** แก้ด้านบนของ `LuemPlian.ahk` แล้วเปิดสคริปต์ใหม่
+- **Technical words:** add them to `tech_words.txt`, one per line. Changes take effect immediately
+- **Hotkey (`FIX_KEY`) and mixed Thai-English loanwords (`MIXED_WORDS`):** edit the top of `LuemPlian.ahk`, then restart the script
 
-## ข้อจำกัด
+## Limitations
 
-- รองรับแป้นไทยเกษมณีกับอังกฤษ US เท่านั้น
-- วางกลับเป็นข้อความธรรมดา ตัวหนาหรือสีอาจหาย
-- ไม่ทำงานใน terminal และโปรแกรมที่เปิดแบบ Administrator
-- ปุ่ม `Alt+Q` ซ้ำกับช่องค้นหาคำสั่งใน Word และ Excel
-- คำสั้นที่มีความหมายทั้งสองภาษาอาจแก้ผิดหรือไม่แก้
+- Supports only the Thai Kedmanee and US English layouts
+- Pastes back as plain text, so bold or color may be lost
+- Does not work in terminals or in programs running as Administrator
+- `Alt+Q` conflicts with the command search box in Word and Excel
+- Short words that mean something in both languages may be fixed wrongly or not at all
 
-สคริปต์ไม่ต่ออินเทอร์เน็ต และไม่บันทึกสิ่งที่พิมพ์
+The script does not connect to the internet and does not record what you type.
 
-## ทดสอบ
+## Tests
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1
-node tests\web_parity.js   # ถ้ามี Node.js: เช็กว่าเว็บให้ผลตรงกับชุดทดสอบ
+node tests\web_parity.js   # if you have Node.js: checks that the website matches the test cases
 ```
 
-การทดสอบจะปิด LuemPlian ที่เปิดอยู่ ต้องดับเบิลคลิก `LuemPlian.ahk` ใหม่หลังทดสอบ
+Running the tests closes any running LuemPlian. Double-click `LuemPlian.ahk` again afterwards.
 
-## เครื่องมือที่คล้ายกัน
+## Similar tools
 
 [PimPid](https://winget.ragerworks.com/package/anasedf.PimPid), [GaeKai](https://winget.ragerworks.com/package/piyawaterrors.GaeKai), [thaikeyfix](https://winget.ragerworks.com/package/nitichote@dev.thaikeyfix), [RightLang](https://droidsans.com/tips-rightlang-th-eng-convert/)
 
-## ผู้สร้างและสัญญาอนุญาต
+## Author and license
 
-สร้างโดย Wiputpong K. ร่วมกับ Claude โค้ดใช้ [MIT License](LICENSE) ส่วนพจนานุกรมจาก PyThaiNLP และ wordfreq ใช้สัญญาตามต้นฉบับ ดู [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+Created by Wiputpong K. with Claude. The code uses the [MIT License](LICENSE). The dictionaries from PyThaiNLP and wordfreq keep their original licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
