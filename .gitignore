@@ -1,0 +1,6 @@
+# ไฟล์สำหรับแนบใน GitHub Release ไม่ต้องเก็บใน Git
+release/
+*.tmp
+Thumbs.db
+.DS_Store
+.claude/settings.local.json

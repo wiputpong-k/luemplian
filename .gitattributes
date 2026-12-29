@@ -1,0 +1,5 @@
+# ห้ามแปลง line ending หรือ encoding ของไฟล์เหล่านี้
+*.ahk -text
+*.txt -text
+*.tsv -text
+*.pdf binary

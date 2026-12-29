@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>LuemPlian ลืมเปลี่ยน</title>
+<meta name="claude:search" content="Bilingual Thai and English project page for LuemPlian, a Windows script that fixes text typed in the wrong Thai or English keyboard layout. Visitors type or pick an example and see it corrected live, with a word-by-word explanation. Red opening band with a drawn dual-legend keyboard, a block diagram, the story of building it with Claude, test results and install steps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="แก้ข้อความที่พิมพ์ผิดแป้น ไทย-อังกฤษ โดยไม่ต้องลบพิมพ์ใหม่ | Fix text typed in the wrong Thai/English keyboard layout">
+<meta property="og:title" content="LuemPlian ลืมเปลี่ยน">
+<meta property="og:description" content="แก้ข้อความที่พิมพ์ผิดแป้น ไทย-อังกฤษ | Fix text typed in the wrong Thai/English keyboard layout">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+/* สีจากคีย์บอร์ดไทย: ปุ่มขาว ตัวอังกฤษสีดำ ตัวไทยสีแดง */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161110);--ink:light-dark(#1b1412,#f6eeec);--soft:light-dark(#5d504c,#bfb0ab);--line:light-dark(#e2d9d6,#3b2f2c);--red:light-dark(#cf2e18,#8f2011);--th:light-dark(#cf2e18,#ff8d78);--key:light-dark(#fff,#2b2220);--tint:light-dark(#fbeae6,#2a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Anuphan,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}html[lang=th] [lang=en],html[lang=en] [lang=th]{display:none}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1140px;margin:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}h1,h2{font-weight:700;line-height:1.2}h2{font-size:clamp(27px,3.6vw,40px);margin-bottom:14px}h3{font-size:19px;line-height:1.4}
+.lead{max-width:62ch;color:var(--soft)}.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:6px 56px}a{color:var(--th)}code{font:500 .93em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+button,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;padding-top:16px;overflow:hidden}.hero :focus-visible{outline-color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(26px,4vw,52px)}
+nav b{font-size:20px;margin-right:auto}nav a{color:#fff;text-decoration:none;padding:9px 0}nav a:hover{text-decoration:underline}
+#lang{min-width:52px;min-height:44px;border:1.5px solid #fff;border-radius:8px;background:none;cursor:pointer;font-weight:600}
+h1{font-size:clamp(33px,5.2vw,52px);max-width:17em}.hero .sub{margin:12px 0 26px;max-width:58ch}
+.try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden}
+.try>div{padding:16px 20px 20px}.try>div+div{background:var(--tint)}
+.try label,.try h2{display:block;font-size:15px;font-weight:600;color:var(--soft);margin:0 0 6px;line-height:1.5}
+#typed,#fixed{display:block;width:100%;min-height:108px;margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+#typed{border:0;border-radius:4px;background:none;resize:vertical;padding:0}#fixed mark{background:none;color:var(--th);font-weight:600}
+.eg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.eg button{min-height:44px;padding:4px 14px;border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;cursor:pointer;overflow-wrap:anywhere;text-align:left}.eg button:hover{background:#fff;color:#a32311}
+#state{font-size:15px;margin-top:12px;min-height:1.65em}
+#kb{margin:22px auto -118px;display:grid;gap:6px;max-width:900px;padding:14px;border-radius:16px 16px 0 0;background:light-dark(#8f1d0d,#3d0d06)}
+#kb div{display:flex;gap:6px}#kb div:nth-child(2){padding-left:3.4%}#kb div:nth-child(3){padding-left:5%}#kb div:nth-child(4){padding-left:8.5%}
+#kb i{flex:0 1 7.1%;height:clamp(34px,6.2vw,60px);border-radius:7px;background:var(--key);color:var(--ink);font-style:normal;line-height:1;padding:clamp(4px,.7vw,8px);display:flex;justify-content:space-between;font-size:clamp(11px,1.6vw,18px);box-shadow:0 3px 0 light-dark(#c9bbb6,#120c0b);transition:transform .12s,background .12s}
+#kb s{text-decoration:none;color:var(--th);align-self:flex-end;font-weight:600}#kb i.on{background:#ffd9d0;color:#1b1412;transform:translateY(3px);box-shadow:none}#kb i.on s{color:#cf2e18}
+@media(max-width:640px){.try{grid-template-columns:minmax(0,1fr)}#typed,#fixed{min-height:70px}nav a{display:none}nav a.gh{display:block}#kb{gap:3px;padding:8px;margin-bottom:-60px}#kb div{gap:3px}#kb i{border-radius:4px;padding:3px}}
+</style>
+<header class="band hero"><div class="in">
+<nav><b>LuemPlian</b>
+<a href="#how"><span lang="th">ทำงานอย่างไร</span><span lang="en">How it works</span></a>
+<a href="#story"><span lang="th">สร้างกับ Claude</span><span lang="en">Built with Claude</span></a>
+<a href="#install"><span lang="th">ติดตั้ง</span><span lang="en">Install</span></a>
+<a class="gh" href="https://github.com/wiputpong-k/luemplian">GitHub</a>
+<button id="lang" type="button" aria-label="Switch to English">EN</button></nav>
+<h1><span lang="th">ลืมเปลี่ยนภาษา ไม่ต้องลบพิมพ์ใหม่</span><span lang="en">Typed in the wrong layout? Don't retype it</span></h1>
+<p class="sub"><span lang="th">LuemPlian (ลืมเปลี่ยน) แก้ข้อความที่พิมพ์ผิดแป้น ไทย ⇄ อังกฤษ บน Windows แค่คลุมข้อความแล้วกด <b>Alt+Q</b> ลองได้ตรงนี้เลย</span><span lang="en">LuemPlian ("forgot to switch" in Thai) fixes text typed in the wrong Thai or English keyboard layout on Windows. Select the text and press <b>Alt+Q</b>. Try it here.</span></p>
+<div class="try">
+<div><label for="typed"><span lang="th">ที่พิมพ์มา (แก้ได้)</span><span lang="en">What was typed (edit me)</span></label><textarea id="typed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="2000">g=jodkirb,rNc[[ouh firmware nRF52840</textarea></div>
+<div><h2><span lang="th">หลังแก้</span><span lang="en">After the fix</span></h2><p id="fixed" aria-live="polite"><mark>เช่นการพิมพ์แบบนี้</mark> firmware nRF52840</p></div>
+</div>
+<div class="eg" id="eg"></div>
+<p id="state" role="status"></p>
+<div id="kb" aria-hidden="true"></div>
+</div></header>
+
+<main>
+<section class="band"><div class="in why">
+<h2><span lang="th">ปัญหาเล็กๆ ที่เจอทุกแชท</span><span lang="en">A small problem in every chat</span></h2>
+<p class="lead"><span lang="th">ผมพิมพ์ไทยสลับอังกฤษตลอด โดยเฉพาะศัพท์เทคนิค หลายครั้งคิดว่ากดเปลี่ยนภาษาแล้ว แต่ยังเป็นภาษาเดิมอยู่ ต้องลบและพิมพ์ใหม่หลายรอบ จนคุยแต่ละแชทช้าลงมาก ตอนแรกผมอยากให้ Claude แก้ให้ระหว่างพิมพ์ แต่ทำไม่ได้ เพราะ Claude เห็นข้อความหลังกดส่งแล้วเท่านั้น จึงกลายมาเป็นสคริปต์นี้ ซึ่งใช้ได้กับโปรแกรมอื่นด้วย</span><span lang="en">I switch between Thai and English all the time, especially for technical terms. Often I think I have changed the layout, but I haven't. Deleting and retyping made every chat slow. I first wanted Claude to fix it while I type. That isn't possible, because Claude only sees a message after it is sent. So the idea became this script, which works in other programs too.</span></p>
+</div></section>
+
+<style>
+.how{background:var(--tint)}
+.flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.flow li{position:relative;background:var(--bg);border-radius:12px;padding:16px 18px}.flow p{font-size:15.5px;color:var(--soft);line-height:1.55;margin-top:4px}
+.flow li:not(.end)::after{content:"→";position:absolute;right:-28px;top:50%;translate:0 -50%;font-size:22px;line-height:1;color:var(--th)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 34px;padding:22px 0 26px;margin:0}
+.pick div{border:2px solid var(--line);border-radius:12px;padding:14px 18px}.pick .yes{background:var(--red);border-color:var(--red);color:#fff}.pick p{font-size:15.5px;line-height:1.55;margin-top:2px}
+.down{text-align:center;font-size:22px;line-height:1;color:var(--th);margin:14px 0 0}.pick+.flow{margin-top:0}
+.words{width:100%;border-collapse:collapse;margin-top:16px;table-layout:fixed}.words th{font-size:15px;color:var(--soft);text-align:left;font-weight:600;padding:6px 12px 6px 0}
+.words td{border-top:1px solid var(--line);padding:10px 12px 10px 0;overflow-wrap:anywhere;vertical-align:top}.words .win{color:var(--th);font-weight:700}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(.end)::after{content:"↓";right:50%;top:auto;bottom:-28px;translate:50% 0}}
+@media(max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}.words{font-size:15px}}
+</style>
+<section class="band how" id="how"><div class="in">
+<h2><span lang="th">อ่านทุกคำสองแบบ แล้วเลือกแบบที่มีความหมาย</span><span lang="en">Read every word two ways, keep the one that makes sense</span></h2>
+<p class="lead"><span lang="th">การแปลงแป้นทั้งประโยคนั้นง่าย ส่วนที่ยากคือประโยคที่ปนสองภาษา สคริปต์จึงตัดสินทีละคำ ถ้าไม่แน่ใจจะไม่แตะคำนั้น</span><span lang="en">Swapping a whole sentence is easy. The hard part is a sentence that mixes both languages. So the script decides word by word, and leaves a word alone when it isn't sure.</span></p>
+<ol class="flow">
+<li><h3><span lang="th">กด Alt+Q</span><span lang="en">Press Alt+Q</span></h3><p><span lang="th">หลังคลุมข้อความที่ต้องการแก้</span><span lang="en">after selecting the text</span></p></li>
+<li><h3><span lang="th">copy ข้อความ</span><span lang="en">Copy the text</span></h3><p><span lang="th">และจำ clipboard เดิมไว้ก่อน</span><span lang="en">and remember the old clipboard</span></p></li>
+<li><h3><span lang="th">แยกทีละคำ</span><span lang="en">Split into words</span></h3><p><span lang="th">แยกส่วนไทยกับอังกฤษที่ติดกันด้วย</span><span lang="en">also where Thai and English touch</span></p></li>
+<li class="end"><h3><span lang="th">อ่านสองแบบ</span><span lang="en">Read it two ways</span></h3><p><span lang="th">ตามที่พิมพ์ กับแบบแปลงแป้น เทียบกับพจนานุกรมไทย อังกฤษ และคำเทคนิค</span><span lang="en">as typed and as swapped, against Thai, English and technical word lists</span></p></li>
+</ol>
+<p class="down" aria-hidden="true">↓</p>
+<div class="pick">
+<div><h3><span lang="th">แบบที่พิมพ์มีความหมาย หรือไม่ชัดเจน</span><span lang="en">As typed makes sense, or it's unclear</span></h3><p><span lang="th">คงเดิม เช่น <code>firmware</code>, <code>nRF52840</code></span><span lang="en">Keep it, such as <code>firmware</code> or <code>nRF52840</code></span></p></div>
+<div class="yes"><h3><span lang="th">แบบแปลงมีความหมายกว่า</span><span lang="en">Swapped makes more sense</span></h3><p><span lang="th">แก้คำนั้น เช่น <code>,k0kd</code> เป็น มาจาก</span><span lang="en">Fix it, such as <code>,k0kd</code> to มาจาก ("from")</span></p></div>
+</div>
+<p class="down" aria-hidden="true" style="margin:-10px 0 14px">↓</p>
+<ol class="flow">
+<li><h3><span lang="th">ดูคำข้างหน้า</span><span lang="en">Check the word before</span></h3><p><span lang="th">ตัวเดี่ยวอย่าง <code>๙</code> <code>ๆ</code> แก้ตามคำที่เพิ่งแก้</span><span lang="en">single characters like <code>๙</code> <code>ๆ</code> follow the word just fixed</span></p></li>
+<li><h3><span lang="th">วางทับ</span><span lang="en">Paste over</span></h3><p><span lang="th">แทนข้อความเดิม กด Ctrl+Z ย้อนได้</span><span lang="en">the selection; Ctrl+Z undoes it</span></p></li>
+<li><h3><span lang="th">สลับคีย์บอร์ด</span><span lang="en">Switch the layout</span></h3><p><span lang="th">ให้ตรงภาษา จะได้พิมพ์ต่อทันที</span><span lang="en">so you can keep typing</span></p></li>
+<li class="end"><h3><span lang="th">คืน clipboard</span><span lang="en">Restore the clipboard</span></h3><p><span lang="th">ของที่ copy ไว้ไม่หาย</span><span lang="en">nothing you copied is lost</span></p></li>
+</ol>
+<h3 style="margin-top:44px;font-size:23px"><span lang="th">กับข้อความที่คุณพิมพ์ด้านบน</span><span lang="en">With the text you typed above</span></h3>
+<table class="words"><thead><tr><th><span lang="th">ตามที่พิมพ์</span><span lang="en">As typed</span></th><th><span lang="th">แบบแปลงแป้น</span><span lang="en">Swapped</span></th><th><span lang="th">ผล</span><span lang="en">Decision</span></th></tr></thead>
+<tbody id="words"><tr><td><code>g=jodkirb,rNc[[ouh</code></td><td class="win">เช่นการพิมพ์แบบนี้</td><td><span lang="th">แก้เป็นไทย</span><span lang="en">Fixed to Thai</span></td></tr></tbody></table>
+</div></section>
+
+<style>
+.story{list-style:none;margin:28px 0 0;padding:0}.story li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.5fr);gap:6px 30px;padding:18px 0;border-top:1px solid var(--line)}
+.story p b{display:block;font-size:15px;color:var(--soft);font-weight:600}.story .me b{color:var(--th)}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:20px}.learn p{margin-top:6px;color:var(--soft)}
+@media(max-width:760px){.story li,.learn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="story"><div class="in">
+<h2><span lang="th">ผมออกโจทย์ Claude เขียนโค้ด</span><span lang="en">I set the problem, Claude wrote the code</span></h2>
+<p class="lead"><span lang="th">โค้ดทั้งหมดเขียนโดย Claude จากการคุยกันในแชท ส่วนที่ผมทำคือบอกปัญหา ตัดสินใจ และลองใช้จริง</span><span lang="en">Claude wrote all the code in one chat. My part was to describe the problem, make the decisions and use it for real.</span></p>
+<ol class="story">
+<li><h3><span lang="th">ตั้งโจทย์</span><span lang="en">Frame the problem</span></h3><p class="me"><b><span lang="th">ผม</span><span lang="en">Me</span></b><span lang="th">เล่าปัญหา และเสนอให้แก้แบบ real time ระหว่างพิมพ์</span><span lang="en">Described the pain and suggested fixing it in real time</span></p><p><b>Claude</b><span lang="th">บอกว่าในแชททำไม่ได้ และเสนอทางเลือกอื่นพร้อมข้อเสีย</span><span lang="en">Said a chat can't do that, and offered other options with their downsides</span></p></li>
+<li><h3><span lang="th">คุย requirement ก่อนเขียน</span><span lang="en">Agree on requirements first</span></h3><p class="me"><b><span lang="th">ผม</span><span lang="en">Me</span></b><span lang="th">ขอรีวิวแบบก่อน ตัดให้เหลือคำสั่งเดียว และเลือกปุ่มลัด</span><span lang="en">Asked for a review, cut it to one command and chose the shortcut</span></p><p><b>Claude</b><span lang="th">สรุปการทำงาน หน้าตาเมนู และข้อจำกัด</span><span lang="en">Laid out the behaviour, the menu and the limits</span></p></li>
+<li><h3><span lang="th">จุดเปลี่ยนของ logic</span><span lang="en">The turning point</span></h3><p class="me"><b><span lang="th">ผม</span><span lang="en">Me</span></b><span lang="th">กังวลว่ารายการคำเทคนิคจะไม่ครบ จึงเสนอให้ดูว่า "คำนั้นมีความหมายไหม" แทน</span><span lang="en">Worried that a list of technical terms would miss some, and proposed asking "does this word mean something?" instead</span></p><p><b>Claude</b><span lang="th">ทำต้นแบบ ทดสอบกับประโยคของผม แล้วรายงานจุดที่ยังพลาด</span><span lang="en">Built a prototype, tested it on my own sentence and reported what still failed</span></p></li>
+<li><h3><span lang="th">ใช้จริงแล้วแก้ v1.0 ถึง v1.5</span><span lang="en">Use it, fix it: v1.0 to v1.5</span></h3><p class="me"><b><span lang="th">ผม</span><span lang="en">Me</span></b><span lang="th">ส่งคำที่พลาดกลับไป เช่น <code>[ฟสะ ๙ ๆ]</code>, <code>อัพสนฟก</code> และบอกว่าใช้ใน Word ไม่ได้</span><span lang="en">Sent back what failed, such as <code>[ฟสะ ๙ ๆ]</code> and <code>อัพสนฟก</code>, and reported that it didn't work in Word</span></p><p><b>Claude</b><span lang="th">หาสาเหตุ แก้ และเพิ่มคำเหล่านั้นเข้าชุดทดสอบ</span><span lang="en">Found the causes, fixed them and added those words to the tests</span></p></li>
+</ol>
+<div class="learn">
+<div><h3><span lang="th">คำที่ผิดจริงคำเดียวมีค่ามาก</span><span lang="en">One real failure is worth a lot</span></h3><p><span lang="th">คำว่า <code>[ฟสะ ๙ ๆ]</code> คำเดียว พาไปเจอบั๊กอื่นอีกหลายจุดที่ชุดทดสอบเดิมมองไม่เห็น</span><span lang="en">The single phrase <code>[ฟสะ ๙ ๆ]</code> led to several other bugs that the earlier tests had missed.</span></p></div>
+<div><h3><span lang="th">AI ก็ทำพลาดได้</span><span lang="en">AI makes mistakes too</span></h3><p><span lang="th">การแก้ใน v1.2 ทำให้คำสั้นอย่าง "แบบ" แก้ไม่ได้ มาเจอตอนทดสอบกับคำจริงกว่าแสนคำ</span><span lang="en">The v1.2 fix broke short words such as แบบ. A test on more than 100,000 real words caught it.</span></p></div>
+<div><h3><span lang="th">ข้อความ error ช่วยได้มาก</span><span lang="en">The exact message helps</span></h3><p><span lang="th">แค่บอกว่า Word ขึ้น "ไม่พบคำที่ต้องแก้" ก็ชี้ไปที่ AutoCorrect ที่แอบเปลี่ยนตัวอักษรได้</span><span lang="en">Reporting that Word showed "nothing to fix" was enough to point at AutoCorrect changing letters.</span></p></div>
+</div>
+</div></section>
+
+<style>
+.res{background:var(--ink);color:var(--bg)}.res .lead{color:light-dark(#d5c9c5,#5d504c)}
+.bars{margin-top:26px;display:grid;gap:18px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}.bars b{font-size:22px;font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;height:12px;border-radius:6px;background:light-dark(#43342f,#d9cbc6);overflow:hidden}.bars i::before{content:"";display:block;height:100%;width:var(--w);background:light-dark(#ff6a50,#cf2e18)}
+.res h3{margin-top:38px;font-size:23px}
+</style>
+<section class="band res" id="results"><div class="in">
+<h2><span lang="th">แก้ถูกโดยไม่ไปยุ่งกับคำที่ถูกอยู่แล้ว</span><span lang="en">It fixes the wrong words and leaves the right ones</span></h2>
+<p class="lead"><span lang="th">ผลของ v1.5 จากการรันสคริปต์จริงบน Windows จำลอง (Wine) คำที่ใช้บ่อยมาจากรายการความถี่ ไม่ใช่ข้อความที่คนพิมพ์จริง การใช้งานจริงจึงอาจพลาดมากกว่านี้</span><span lang="en">Results of v1.5, running the real script on emulated Windows (Wine). Common words come from frequency lists, not from real typing, so expect more misses in daily use.</span></p>
+<div class="bars">
+<div><span><span lang="th">คำไทยจริงที่พิมพ์ถูก ไม่โดนแตะ</span><span lang="en">Correct Thai words left alone</span></span><b>99,872 / 100,000</b><i style="--w:99.87%"></i></div>
+<div><span><span lang="th">คำอังกฤษที่ใช้บ่อย พิมพ์ถูก ไม่โดนแตะ</span><span lang="en">Correct common English words left alone</span></span><b>5,000 / 5,000</b><i style="--w:100%"></i></div>
+<div><span><span lang="th">คำไทยที่ใช้บ่อย พิมพ์ผิดแป้น แล้วแก้ถูก</span><span lang="en">Mistyped common Thai words fixed</span></span><b>4,855 / 5,000</b><i style="--w:97.1%"></i></div>
+<div><span><span lang="th">คำอังกฤษที่ใช้บ่อย พิมพ์ผิดแป้น แล้วแก้ถูก</span><span lang="en">Mistyped common English words fixed</span></span><b>4,994 / 5,000</b><i style="--w:99.9%"></i></div>
+</div>
+<h3><span lang="th">เมื่อ AutoCorrect แบบ Word เปลี่ยนตัวอักษรไปก่อน</span><span lang="en">When Word-style AutoCorrect changes letters first</span></h3>
+<p class="lead" style="margin-top:6px"><span lang="th">ตัวเลขมาจากการจำลอง AutoCorrect ส่วนใน Word จริง ผมลอง v1.5 แล้วใช้ได้</span><span lang="en">These numbers simulate AutoCorrect. I also tried v1.5 in Word itself, and it works.</span></p>
+<div class="bars" style="margin-top:14px">
+<div><span>v1.4</span><b>1,368 / 5,000</b><i style="--w:27.4%"></i></div>
+<div><span>v1.5</span><b>4,823 / 5,000</b><i style="--w:96.5%"></i></div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}.two ol,.two ul{margin:12px 0 0;padding-left:1.3em}.two li{margin-bottom:8px}
+.cmd{display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:8px;padding:6px 6px 6px 14px;margin:6px 0}.cmd code{flex:1}.cmd button{min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.go{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:8px}
+footer{background:var(--red);color:#fff}footer a{color:#fff}footer p+p{margin-top:8px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="install"><div class="in">
+<h2><span lang="th">ติดตั้งบน Windows 10 หรือ 11</span><span lang="en">Install on Windows 10 or 11</span></h2>
+<div class="two">
+<div>
+<ol>
+<li><span lang="th">เปิด PowerShell แล้วลง AutoHotkey v2 (ฟรี)</span><span lang="en">Open PowerShell and install AutoHotkey v2 (free)</span><div class="cmd"><code id="cmd">winget install AutoHotkey.AutoHotkey</code><button id="copy" type="button"><span lang="th">คัดลอก</span><span lang="en">Copy</span></button></div></li>
+<li><span lang="th">โหลด <code>LuemPlian.zip</code> แตกไฟล์ แล้ววางโฟลเดอร์ไว้ที่ถาวร</span><span lang="en">Download <code>LuemPlian.zip</code>, unzip it and keep the folder somewhere permanent</span></li>
+<li><span lang="th">ดับเบิลคลิก <code>LuemPlian.ahk</code></span><span lang="en">Double-click <code>LuemPlian.ahk</code></span></li>
+<li><span lang="th">คลุมข้อความ แล้วกด Alt+Q</span><span lang="en">Select some text and press Alt+Q</span></li>
+</ol>
+<a class="go" href="https://github.com/wiputpong-k/luemplian/releases"><span lang="th">ดาวน์โหลดจาก GitHub</span><span lang="en">Download from GitHub</span></a>
+</div>
+<div><h3><span lang="th">ควรรู้ก่อนใช้</span><span lang="en">Good to know</span></h3>
+<ul>
+<li><span lang="th">รองรับแป้นไทยเกษมณีกับอังกฤษ US เท่านั้น</span><span lang="en">Only Thai Kedmanee and US English layouts</span></li>
+<li><span lang="th">ข้อความที่วางกลับเป็นข้อความธรรมดา ตัวหนาหรือสีอาจหาย</span><span lang="en">Text is pasted back as plain text, so bold or colour may be lost</span></li>
+<li><span lang="th">ไม่ทำงานใน terminal และโปรแกรมที่เปิดแบบ Administrator</span><span lang="en">Does not run in terminals or in programs opened as Administrator</span></li>
+<li><span lang="th">ใน Word และ Excel ปุ่ม Alt+Q ซ้ำกับช่องค้นหาคำสั่ง แต่เปลี่ยนปุ่มได้</span><span lang="en">Alt+Q is also the command search in Word and Excel; the key can be changed</span></li>
+<li><span lang="th">คำสั้นที่มีความหมายทั้งสองภาษาอาจแก้ผิดหรือไม่แก้</span><span lang="en">Short words that mean something in both languages can be missed</span></li>
+<li><span lang="th">สคริปต์ไม่ต่ออินเทอร์เน็ต และไม่บันทึกสิ่งที่พิมพ์ ช่องลองบนเว็บนี้ก็ประมวลผลในเครื่องคุณเท่านั้น</span><span lang="en">The script never goes online and records nothing you type. The demo on this page also runs only in your browser</span></li>
+</ul></div>
+<div><h3><span lang="th">เครื่องมืออื่นที่คล้ายกัน</span><span lang="en">Similar tools</span></h3>
+<p style="margin-top:8px"><span lang="th">LuemPlian ไม่ใช่ตัวแรก ลองเทียบแล้วเลือกตัวที่เหมาะกับคุณ</span><span lang="en">LuemPlian is not the first. Compare them and pick what suits you:</span> <a href="https://winget.ragerworks.com/package/anasedf.PimPid">PimPid</a>, <a href="https://winget.ragerworks.com/package/piyawaterrors.GaeKai">GaeKai</a>, <a href="https://winget.ragerworks.com/package/nitichote@dev.thaikeyfix">thaikeyfix</a>, <a href="https://droidsans.com/tips-rightlang-th-eng-convert/">RightLang</a></p></div>
+<div><h3><span lang="th">ที่มาของพจนานุกรม</span><span lang="en">Word lists</span></h3>
+<p style="margin-top:8px"><span lang="th">ไทยจาก</span><span lang="en">Thai from</span> <a href="https://github.com/PyThaiNLP/pythainlp">PyThaiNLP</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>) <span lang="th">อังกฤษดัดแปลงจาก</span><span lang="en">and English adapted from</span> <a href="https://github.com/rspeer/wordfreq">wordfreq</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<p style="font-size:21px;font-weight:600"><span lang="th">สร้างโดย Wiputpong K. ร่วมกับ Claude</span><span lang="en">Made by Wiputpong K. with Claude</span></p>
+<p><a href="https://github.com/wiputpong-k">github.com/wiputpong-k</a></p>
+<p><span lang="th">โค้ดใช้สัญญาอนุญาต MIT นำไปใช้และแก้ต่อได้ พจนานุกรมใช้สัญญาตามต้นฉบับ</span><span lang="en">Code under the MIT License: use it and change it. Word lists keep their original licences.</span></p>
+</div></footer>
+
+<script src="luemplian.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), root = document.documentElement;
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+const T = {
+  th: { load: 'กำลังโหลดพจนานุกรม', none: 'ไม่พบคำที่ต้องแก้', fixed: n => `แก้แล้ว ${n} จุด`, fail: 'โหลดพจนานุกรมไม่สำเร็จ ลองเปิดหน้านี้ใหม่', th: 'แก้เป็นไทย', en: 'แก้เป็นอังกฤษ', near: ' ตามคำข้างหน้า', keep: 'คงเดิม', copied: 'คัดลอกแล้ว' },
+  en: { load: 'Loading word lists', none: 'Nothing to fix', fixed: n => `Fixed ${n} ${n === 1 ? 'place' : 'places'}`, fail: 'The word lists did not load. Try opening this page again', th: 'Fixed to Thai', en: 'Fixed to English', near: ', following the word before', keep: 'Kept', copied: 'Copied' }
+};
+const EXAMPLES = ['g=jodkirb,rNc[[ouh firmware nRF52840', 'l;ylfu8iy[', 'กนไืสนฟก ไฟล์', 'กด [ฟสะ ๙ ๆ]', 'อัพสนฟก', 'Dkimflv[ sensor'];
+let engine = null, kb = 0, failed = false;
+const t = () => T[root.lang];
+
+// คีย์บอร์ดสองภาษา
+const { KEYS_EN, KEYS_TH } = window.LuemPlian, keyOf = {};
+$('kb').append(...[[0, 13], [13, 25], [26, 37], [37, 47]].map(([a, b], r) => {
+  const row = document.createElement('div');
+  for (let i = a; i < b; i++) {
+    const k = document.createElement('i'), s = document.createElement('s');
+    k.append(KEYS_EN[i].toUpperCase(), s); s.textContent = KEYS_TH[i]; row.append(k);
+    for (const c of [KEYS_EN[i], KEYS_EN[i + 47], KEYS_TH[i], KEYS_TH[i + 47]]) keyOf[c] ??= k;
+  }
+  return row;
+}));
+function press(c) { const k = keyOf[c]; if (k) { k.classList.add('on'); setTimeout(() => k.classList.remove('on'), 260) } }
+
+function status() {
+  $('state').textContent = failed ? t().fail : engine ? '' : `${t().load} ${kb ? kb.toLocaleString() + ' KB' : ''}`;
+}
+function cell(text, win, code) {
+  const td = document.createElement('td'), box = code ? td.appendChild(document.createElement('code')) : td;
+  box.textContent = text; if (win) td.className = 'win'; return td;
+}
+function render() {
+  status();
+  if (!engine) return;
+  const r = engine.fixText($('typed').value);
+  $('fixed').replaceChildren(...r.items.map(i => {
+    if (i.now === i.old) return document.createTextNode(i.now);
+    const m = document.createElement('mark'); m.textContent = i.now; return m;
+  }));
+  if (r.items.length) $('state').textContent = r.count ? t().fixed(r.count) : t().none;
+  $('words').replaceChildren(...r.items.filter(i => i.kind !== 'space' && i.kind !== 'newline').slice(0, 40).map(i => {
+    const tr = document.createElement('tr'), hit = i.now !== i.old;
+    tr.append(cell(i.old, !hit, true), cell(hit ? i.now : engine.other(i.old), hit),
+      cell(hit ? t()[i.kind === 'to-th' ? 'th' : 'en'] + (i.near ? t().near : '') : t().keep));
+    return tr;
+  }));
+}
+function setLang(l) {
+  root.lang = l; store.set('lp-lang', l);
+  $('lang').textContent = l === 'th' ? 'EN' : 'ไทย';
+  $('lang').setAttribute('aria-label', l === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย');
+  render();
+}
+$('eg').append(...EXAMPLES.map(x => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = x;
+  b.onclick = () => { $('typed').value = x; store.set('lp-text', x); render(); [...x].slice(0, 24).forEach((c, i) => setTimeout(press, i * 45, c)) };
+  return b;
+}));
+$('typed').addEventListener('input', e => { store.set('lp-text', e.target.value); if (e.data) press(e.data.at(-1)); render() });
+$('lang').onclick = () => setLang(root.lang === 'th' ? 'en' : 'th');
+$('copy').onclick = async e => {
+  const b = e.currentTarget, old = [...b.childNodes];
+  try { await navigator.clipboard.writeText($('cmd').textContent); b.textContent = t().copied; setTimeout(() => b.replaceChildren(...old), 1500) }
+  catch { getSelection().selectAllChildren($('cmd')) }
+};
+if (store.get('lp-text')) $('typed').value = store.get('lp-text');
+setLang(store.get('lp-lang') === 'en' || (!store.get('lp-lang') && !/^th/i.test(navigator.language)) ? 'en' : 'th');
+
+async function load(name) {
+  const res = await fetch(`data/${name}.txt`);
+  if (!res.ok) throw Error(res.status);
+  const rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); got += value.length; kb += Math.round(value.length / 1024); status();
+  }
+  return new Blob(parts).text();
+}
+Promise.all(['th_words', 'en_words', 'tech_words'].map(load))
+  .then(w => { engine = window.LuemPlian.create(...w); render() })
+  .catch(() => { failed = true; status() });
+}
+</script>
+</body>
+</html>
