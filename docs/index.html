@@ -2,11 +2,13 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>LuemPlian ลืมเปลี่ยน</title>
+<title>แก้ข้อความพิมพ์ผิดภาษา ไทย-อังกฤษ ลืมเปลี่ยนแป้น | LuemPlian</title>
 <meta name="claude:search" content="Bilingual Thai and English project page for LuemPlian, a Windows script that fixes text typed in the wrong Thai or English keyboard layout. Visitors type or pick an example and see it corrected live, with a word-by-word explanation. Red opening band with a drawn dual-legend keyboard, a block diagram, the story of building it with Claude, test results and install steps.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="แก้ข้อความที่พิมพ์ผิดแป้น ไทย-อังกฤษ โดยไม่ต้องลบพิมพ์ใหม่ | Fix text typed in the wrong Thai/English keyboard layout">
-<meta property="og:title" content="LuemPlian ลืมเปลี่ยน">
+<meta name="description" content="ลืมเปลี่ยนภาษาแล้วพิมพ์ผิดแป้น? แปลงข้อความไทย-อังกฤษออนไลน์ได้ทันที หรือโหลดสคริปต์ฟรีสำหรับ Windows กด Alt+Q แก้ได้ทุกโปรแกรมที่ copy-paste ได้">
+<link rel="canonical" href="https://wiputpong-k.github.io/luemplian/">
+<meta name="google-site-verification" content="FpstO8wrzspbbkdVHCjTddUZvRvavYXPsHuKNUbOrmo" />
+<meta property="og:title" content="แก้ข้อความพิมพ์ผิดภาษา ไทย-อังกฤษ ลืมเปลี่ยนแป้น | LuemPlian">
 <meta property="og:description" content="แก้ข้อความที่พิมพ์ผิดแป้น ไทย-อังกฤษ | Fix text typed in the wrong Thai/English keyboard layout">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
@@ -245,7 +247,7 @@ function render() {
   }));
 }
 function setLang(l) {
-  root.lang = l; store.set('lp-lang', l);
+  root.lang = l;
   $('lang').textContent = l === 'th' ? 'EN' : 'ไทย';
   $('lang').setAttribute('aria-label', l === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย');
   render();
@@ -263,7 +265,7 @@ $('copy').onclick = async e => {
   catch { getSelection().selectAllChildren($('cmd')) }
 };
 if (store.get('lp-text')) $('typed').value = store.get('lp-text');
-setLang(store.get('lp-lang') === 'en' || (!store.get('lp-lang') && !/^th/i.test(navigator.language)) ? 'en' : 'th');
+setLang('th');
 
 async function load(name) {
   const res = await fetch(`data/${name}.txt`);
