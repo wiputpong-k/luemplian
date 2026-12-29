@@ -24,7 +24,7 @@ Works on Windows 10 and 11.
 3. Double-click `LuemPlian.ahk`
 4. To start it automatically, right-click the icon near the clock and choose "เปิดพร้อม Windows" (Start with Windows)
 
-To use it, select text and press `Alt+Q`. If you don't like the result, press `Ctrl+Z`. Read more in the [PDF manual (Thai)](docs/manual-th.pdf).
+To use it, select text and press `Alt+Q`. If you don't like the result, press `Ctrl+Z`. Read more in the PDF manual: [English](docs/manual-en.pdf) or [Thai](docs/manual-th.pdf).
 
 ## How it works
 
