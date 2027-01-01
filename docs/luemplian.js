@@ -127,6 +127,12 @@
       const mixed = fixEnglishTail(core);
       if (mixed !== core) return swap(s, core, mixed);
       if (asIs < 0.6 && BAD_THAI.test(core) && /^[A-Za-z.]{5,}$/.test(eng)) return swap(s, core, eng);
+      // "ข" ท้ายคำอาจเป็น "-" เช่น "ำอำืะข" = event- จึงตรวจเฉพาะส่วนหน้า
+      const m = asIs < 1 && /^(.{2,}?)(ข+)$/.exec(core);
+      if (m) {
+        const head = fixFromThai(m[1]), w = /[A-Za-z]+$/.exec(head);
+        if (head !== m[1] && w && ((EN.get(w[0].toLowerCase()) ?? 99999) <= 25000 || isTech(w[0]))) return swap(s, core, head + convert(m[2], thToEn));
+      }
       return s;
     }
     function fixToken(s) {

@@ -344,6 +344,12 @@ FixFromThai(token) {
         return StrReplace(token, core, mixed)
     if (asIs < 0.6 && RegExMatch(core, BAD_THAI) && RegExMatch(eng, "^[A-Za-z.]{5,}$"))
         return StrReplace(token, core, eng)
+    ; "ข" ท้ายคำอาจเป็น "-" เช่น "ำอำืะข" = event- จึงตรวจเฉพาะส่วนหน้า
+    if (asIs < 1 && RegExMatch(core, "^(.{2,}?)(ข+)$", &m)) {
+        head := FixFromThai(m[1])
+        if (head !== m[1] && RegExMatch(head, "[A-Za-z]+$", &w) && (EnWords.Get(StrLower(w[0]), 99999) <= 25000 || IsTech(w[0])))
+            return StrReplace(token, core, head Convert(m[2], ThToEn))
+    }
     return token
 }
 

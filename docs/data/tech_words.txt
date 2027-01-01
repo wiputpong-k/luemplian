@@ -32,6 +32,10 @@ ISR
 # Firmware / Tools
 RTOS
 FreeRTOS
+Semaphore
+Semaphores
+bootloader
+debounce
 Zephyr
 NCS
 SDK

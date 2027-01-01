@@ -377,3 +377,31 @@ word-keep	JLCPCB	JLCPCB
 word-keep	iPhone	iPhone
 word-keep	MacBook	MacBook
 word-keep	WhatsApp	WhatsApp
+trailing-dash	ำอำืะข	event-
+trailing-dash	ดนนกข	food-
+trailing-dash	ถือว่าเป็น ำอำืะข	ถือว่าเป็น event-
+trailing-dash	ถือว่าเป็นำอำืะข	ถือว่าเป็นevent-
+trailing-dash	[ำอำืะข]	[event-]
+trailing-dash-keep	ความสุข	ความสุข
+trailing-dash-keep	เลข	เลข
+trailing-dash-keep	แก้ไข	แก้ไข
+trailing-dash-keep	สุนัข	สุนัข
+trailing-dash-keep	หมายเลข	หมายเลข
+trailing-dash-keep	เงื่อนไข	เงื่อนไข
+trailing-dash-keep	ของข	ของข
+trailing-dash-keep	วิ่งแข่งข	วิ่งแข่งข
+trailing-dash	ฌญณฯข	GPIO-
+trailing-dash-keep	กระดษไข	กระดษไข
+trailing-dash-keep	เื่อนไข	เื่อนไข
+trailing-dash-keep	สนัข	สนัข
+tech-on-thai	ฆำทฟย้นพำ	Semaphore
+tech-on-thai	หำทฟย้นพำ	semaphore
+tech-on-thai	หำทฟย้นพำห	semaphores
+tech-on-thai	ฆำทฟย้นพำห	Semaphores
+tech-on-thai	ินนะสนฟกำพ	bootloader
+tech-on-thai	กำินีืแำ	debounce
+context	ใช้ ฆำทฟย้นพำ	ใช้ Semaphore
+tech-correct	Semaphore	Semaphore
+tech-correct	Semaphores	Semaphores
+tech-correct	bootloader	bootloader
+tech-correct	debounce	debounce
