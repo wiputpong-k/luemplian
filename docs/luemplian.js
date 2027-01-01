@@ -1,4 +1,4 @@
-// LuemPlian v1.5 - logic เดียวกับ LuemPlian.ahk (ส่วนที่ 2) สำหรับช่องลองพิมพ์บนเว็บ
+// LuemPlian v1.6 - logic เดียวกับ LuemPlian.ahk (ส่วนที่ 2) สำหรับช่องลองพิมพ์บนเว็บ
 // ถ้าแก้ logic ใน .ahk ให้แก้ไฟล์นี้ให้ตรงกันด้วย
 (function (root) {
   const MIXED = {
